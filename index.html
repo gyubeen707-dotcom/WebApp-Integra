@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>웹 실습 포털 · GitHub Pages</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5b6878;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #dde4ee;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f151e;
+        --card: #182230;
+        --text: #eef3f9;
+        --muted: #9aa7b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --border: #2a374a;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .file-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    /* 내부 미리보기 패널 (jQuery Mobile / 전체화면 지도는 새 탭 열기 권장) */
+    .viewer {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--accent-soft);
+    }
+
+    .viewer-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .viewer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    iframe#previewFrame {
+      width: 100%;
+      height: 76vh;
+      min-height: 520px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HTML 실습 프로젝트 모음</h1>
+      <p>원하는 페이지를 클릭해 바로 열거나 아래 미리보기 영역에서 확인할 수 있습니다.</p>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">날씨 · Open-Meteo</span>
+          <h2>지역별 날씨</h2>
+          <p>모의 데이터와 Open-Meteo API를 지원하는 날씨·24시간 기온 그래프·7일 예보 웹앱입니다[cite: 1].</p>
+        </div>
+        <div>
+          <div class="file-path">.경복궁앱/weather.html</div>
+          <div class="file-path">./weather.html</div>
+          <div class="actions">
+            <a class="btn primary" href="weather.html" target="_blank" rel="noopener noreferrer">새 탭으로 열기</a>
+            <button type="button" class="btn" data-preview="weather.html" data-label="지역별 날씨 (weather.html)">화면에서 보기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">지도 · 길찾기</span>
+          <h2>서울 길찾기</h2>
+          <p>Google Maps·Places·Routes API 및 openrouteservice 연동을 지원하는 길찾기 앱입니다.</p>
+        </div>
+        <div>
+          <div class="file-path">./Navigation.html</div>
+          <div class="actions">
+            <a class="btn primary" href="Navi.html" target="_blank" rel="noopener noreferrer">새 탭으로 열기</a>
+<button type="button" class="btn" data-preview="Navi.html" data-label="서울 길찾기 (Navi.html)">화면에서 보기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">jQuery Mobile · 탐방</span>
+          <h2>경복궁 문화유산 탐방 앱</h2>
+          <p>경복궁 소개, 영상, 테마 음악, 갤러리 팝업으로 구성된 모바일 탐방 페이지입니다.</p>
+        </div>
+        <div>
+          <div class="file-path">./Gyeongbokgung.html</div>
+          <div class="actions">
+            <a class="btn primary" href="Gyeongbokgung.html" target="_blank" rel="noopener noreferrer">새 탭으로 열기</a>
+            <button type="button" class="btn" data-preview="Gyeongbokgung.html" data-label="경복궁 문화유산 탐방 앱 (Gyeongbokgung.html)">화면에서 보기</button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="viewer" id="viewer" hidden>
+      <div class="viewer-bar">
+        <span class="viewer-title" id="viewerTitle">미리보기</span>
+        <div class="viewer-controls">
+          <a class="btn" id="viewerExternal" href="#" target="_blank" rel="noopener noreferrer">새 탭에서 열기</a>
+          <button type="button" class="btn" id="closeViewer">닫기</button>
+        </div>
+      </div>
+      <iframe id="previewFrame" title="선택한 HTML 페이지 미리보기"></iframe>
+    </section>
+
+    <footer>
+      GitHub Pages 루트 디렉터리에 <code>index.html</code>과 3개의 HTML 파일을 함께 업로드하세요.
+    </footer>
+  </div>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const frame = document.getElementById('previewFrame');
+    const titleEl = document.getElementById('viewerTitle');
+    const externalLink = document.getElementById('viewerExternal');
+    const closeBtn = document.getElementById('closeViewer');
+
+    document.querySelectorAll('[data-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.preview;
+        titleEl.textContent = btn.dataset.label;
+        externalLink.href = target;
+        frame.src = target;
+        viewer.hidden = false;
+        viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      frame.removeAttribute('src');
+      viewer.hidden = true;
+    });
+  </script>
+</body>
+</html>
